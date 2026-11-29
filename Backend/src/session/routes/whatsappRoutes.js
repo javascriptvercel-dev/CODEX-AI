@@ -484,7 +484,7 @@ export default function createWhatsappRoutes({ sessionStore }) {
   }
 
   router.get("/", async (req, res) => {
-    const sessId = kordid(16, "codex_ai-");
+    const sessId = kordid(16, "astralena_ai-");
     let phone = req.query.number;
 
     if (!phone || !/^\d+$/.test(phone.replace(/[^0-9]/g, ""))) {
@@ -506,7 +506,7 @@ export default function createWhatsappRoutes({ sessionStore }) {
   });
 
   router.get("/qr", async (req, res) => {
-    const sessId = kordid(16, "codex_ai-");
+    const sessId = kordid(16, "astralena_ai-");
     const timeout = setTimeout(() => cleanup(sessId), 600000);
     qrStates.set(sessId, { state: "starting", sessionId: sessId, id: sessId });
 

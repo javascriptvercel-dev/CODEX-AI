@@ -136,7 +136,7 @@ export default function GenerateConsole() {
           value={session}
           onChange={(e) => setSession(e.target.value)}
           spellCheck={false}
-          placeholder="codex_ai-xxxx......"
+          placeholder="astralena_ai-xxxx......"
           className="rounded-lg border border-edge bg-surface2 px-3 py-2.5 font-mono text-xs outline-none transition focus:border-2 focus:border-azure-500 placeholder:text-muted/70"
         />
       </label>
