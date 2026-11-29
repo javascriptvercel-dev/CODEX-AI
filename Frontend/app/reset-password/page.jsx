@@ -1,6 +1,5 @@
 "use client";
 import { Suspense, useState } from "react";
-import Brand from "@/components/layout/Brand";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   KeyRound,
@@ -58,7 +57,7 @@ function ResetPasswordInner() {
         <TerminalSquare size={22} className="text-azure-500" />
         <span className="font-display text-lg font-bold tracking-tight">
 
-          <Brand />
+          CODEX <span className="text-azure-500">AI</span>
         </span>
       </div>
       <div className="w-full max-w-md rounded-2xl border border-edge bg-surface p-6 sm:p-8">
@@ -95,7 +94,7 @@ function ResetPasswordInner() {
             <CheckCircle2 size={26} className="text-green-400" />
             <p className="text-sm text-muted">Your password has been reset.</p>
             <Button size="lg" full className="mt-1" onClick={() => router.push("/plugins")}>
-              Continue to Astralena AI
+              Continue to CODEX AI
             </Button>
           </div>
         ) : (

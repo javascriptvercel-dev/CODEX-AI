@@ -1,4 +1,4 @@
-const SITE_NAME = "Astralena AI WA BOT";
+const SITE_NAME = "CODEX AI WA BOT";
 const DEFAULT_DESCRIPTION =
   "A multifunctional WhatsApp bot built with baileys.";
 // Fall back to the production domain so canonical/OG tags are always absolute,

@@ -89,7 +89,7 @@ export default function ToolLoader({ slug }) {
           Sign in to use {tool?.name || "this tool"}
         </h2>
         <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted">
-          Sign in with your Astralena AI account to use this tool. You will return
+          Sign in with your CODEX AI account to use this tool. You will return
           here after signing in, or if you close the sign-in form.
         </p>
         <Button href={signInPath} className="mt-5">

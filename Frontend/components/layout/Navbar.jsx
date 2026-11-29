@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import Brand from "@/components/layout/Brand";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import NavShell from "./NavShell";
@@ -80,7 +79,9 @@ export default function Navbar({ navLinks = links, onOpenSection, showAccountLin
     <>
       <NavShell
         brand={
-          <Brand bot />
+          <>
+            CODEX <span className="text-fg">AI BOT</span>
+          </>
         }
         links={visibleLinks}
         renderLink={renderLink}

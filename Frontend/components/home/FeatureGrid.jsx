@@ -9,7 +9,6 @@ import {
   Lightbulb,
   Satellite,
 } from "lucide-react";
-import HolidayCardIcon from "@/components/ui/HolidayCardIcon";
 const CARDS = [
   { key: "deploy", icon: Rocket, title: "Deploy", text: "Deploy your bot" },
   {
@@ -19,12 +18,7 @@ const CARDS = [
     text: "Pair your number",
   },
   { key: "plugins", icon: Puzzle, title: "Plugins", text: "Add-ons" },
-  {
-    key: "support",
-    icon: Headset,
-    title: "Support",
-    text: "Community support",
-  },
+  { key: "support", icon: Headset, title: "Support", text: "Community support" },
   { key: "tools", icon: Wrench, title: "Tools", text: "Free utilities" },
   { key: "apis", icon: Network, title: "APIs", text: "In development" },
   {
@@ -39,14 +33,14 @@ export default function FeatureGrid({ onSelect }) {
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
 
-      {CARDS.map(({ key, icon: Icon, title, text }, index) => (
+      {CARDS.map(({ key, icon: Icon, title, text }) => (
         <button
           key={key}
           type="button"
           onClick={() => onSelect(key)}
-          className="focus-ring group relative flex min-h-[132px] flex-col items-center justify-center rounded-xl border border-edge bg-surface px-4 py-4 text-center transition hover:-translate-y-0.5 hover:border-azure-500/60 hover:shadow-glow sm:min-h-[138px]"
+          className="focus-ring group flex min-h-[132px] flex-col items-center justify-center rounded-xl border border-edge bg-surface px-4 py-4 text-center transition hover:-translate-y-0.5 hover:border-azure-500/60 hover:shadow-glow sm:min-h-[138px]"
         >
-          <HolidayCardIcon index={index} />
+
           <span className="mb-3 grid h-9 w-9 place-items-center rounded-lg bg-azure-500/10 text-azure-500 transition group-hover:bg-azure-500 group-hover:text-white">
 
             <Icon size={18} />

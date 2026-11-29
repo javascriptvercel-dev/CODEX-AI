@@ -9,7 +9,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Support",
   description:
-    "Get help from the Astralena AI community, follow release updates, and find quick answers before you reach out.",
+    "Get help from the CODEX AI community, follow release updates, and find quick answers before you reach out.",
   path: "/support",
 });
 

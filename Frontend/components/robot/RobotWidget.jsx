@@ -296,7 +296,7 @@ export default function RobotWidget() {
           ref={robotButtonRef}
           type="button"
           onClick={() => setAssistantOpen((open) => !open)}
-          aria-label={assistantOpen ? "Close Astralena AI helper" : "Open Astralena AI helper"}
+          aria-label={assistantOpen ? "Close CODEX AI helper" : "Open CODEX AI helper"}
           aria-expanded={assistantOpen}
           aria-controls="site-assistant-panel"
           title={assistantOpen ? "Close site assistant" : "Open site assistant"}
@@ -333,13 +333,6 @@ export default function RobotWidget() {
               fill="var(--surface-2)"
               stroke="var(--edge)"
             />
-            {/* Santa hat */}
-            <path
-              d="M7.4 6.6C7.9 3 12 .9 16.6 1.1c3.5.2 6 1.9 7.5 4.1l1.3 1.4Z"
-              fill="#d62b46"
-            />
-            <rect x="4.6" y="6" width="22.8" height="3.6" rx="1.8" fill="#fff" />
-            <circle cx="24.6" cy="4.6" r="2.1" fill="#fff" />
             {[11, 21].map((eyeX) => (
               <g key={eyeX}>
 

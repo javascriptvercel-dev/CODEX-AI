@@ -2,7 +2,7 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Session",
-  description: "Pair your WhatsApp number with Astralena AI using a secure linking method.",
+  description: "Pair your WhatsApp number with CODEX AI using a secure linking method.",
   path: "/session",
 });
 

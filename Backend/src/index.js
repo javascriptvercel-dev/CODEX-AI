@@ -32,6 +32,6 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: "Something went wrong." });
 });
 app.listen(env.port, () => {
-  console.log(`Astralena AI backend listening on :${env.port}`);
+  console.log(`CODEX AI backend listening on :${env.port}`);
   startPremiumExpiryReminderJob();
 });

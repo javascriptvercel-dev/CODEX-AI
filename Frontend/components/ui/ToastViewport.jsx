@@ -1,168 +1,138 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  CheckCircle2,
-  AlertTriangle,
-  Info,
-  XCircle,
-  X,
-} from "lucide-react";
+import { AlertTriangle, Check, Info, X, XCircle } from "lucide-react";
 import { subscribeToToasts } from "@/lib/toast";
 
-/**
- * Farm-Pulse inspired toast notification system.
- * - Top-right floating stack with depth scaling
- * - Native swipe-to-dismiss (touch & mouse pointer drag)
- * - Theme-aware surface colors with a subtle accent glow
- * - Warnings, errors, success & info styling
- */
-
-const TOAST_THEMES = {
+const TOAST_STYLES = {
   success: {
-    icon: CheckCircle2,
-    badgeBg: "bg-azure-500/10 text-azure-500 border-azure-500/20",
-    accentGlow: "from-azure-500/30 via-azure-500/10 to-transparent",
+    icon: Check,
+    className: "border-emerald-500/30 text-emerald-500",
+    iconClassName: "bg-emerald-500/10",
   },
   warning: {
     icon: AlertTriangle,
-    badgeBg: "bg-azure-500/10 text-azure-500 border-azure-500/20",
-    accentGlow: "from-azure-500/30 via-azure-500/10 to-transparent",
-  },
-  error: {
-    icon: XCircle,
-    badgeBg: "bg-azure-500/10 text-azure-500 border-azure-500/20",
-    accentGlow: "from-azure-500/30 via-azure-500/10 to-transparent",
+    className: "border-amber-400/30 text-amber-400",
+    iconClassName: "bg-amber-400/10",
   },
   info: {
     icon: Info,
-    badgeBg: "bg-azure-500/10 text-azure-500 border-azure-500/20",
-    accentGlow: "from-azure-500/30 via-azure-500/10 to-transparent",
+    className: "border-azure-500/30 text-azure-500",
+    iconClassName: "bg-azure-500/10",
+  },
+  error: {
+    icon: XCircle,
+    className: "border-red-500/30 text-red-400",
+    iconClassName: "bg-red-500/10",
   },
 };
 
-const SWIPE_THRESHOLD = 70;
-const MAX_VISIBLE_STACK = 3;
+const AUTO_DISMISS_MS = 6000;
+const SWIPE_THRESHOLD = 72;
+const MAX_STACK = 3;
+const TOAST_TYPES = ["success", "warning", "info", "error"];
 
-function ToastCard({ item, index, onDismiss }) {
+function ToastCard({ toast, leaving, onDismiss }) {
   const [shown, setShown] = useState(false);
   const [dragX, setDragX] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
   const timerRef = useRef(null);
+  const startedAtRef = useRef(null);
+  const remainingRef = useRef(AUTO_DISMISS_MS);
   const dragRef = useRef({ active: false, startX: 0 });
 
-  const duration = item.duration || 5000;
-
   useEffect(() => {
-    const r = requestAnimationFrame(() => setShown(true));
-    return () => cancelAnimationFrame(r);
+    const frame = window.requestAnimationFrame(() => setShown(true));
+    return () => window.cancelAnimationFrame(frame);
   }, []);
-
-  const startTimer = useCallback(() => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => {
-      onDismiss(item.id);
-    }, duration);
-  }, [duration, item.id, onDismiss]);
 
   const clearTimer = useCallback(() => {
     if (timerRef.current) {
-      clearTimeout(timerRef.current);
+      window.clearTimeout(timerRef.current);
       timerRef.current = null;
+    }
+    if (startedAtRef.current) {
+      remainingRef.current = Math.max(
+        remainingRef.current - (Date.now() - startedAtRef.current),
+        800,
+      );
+      startedAtRef.current = null;
     }
   }, []);
 
-  useEffect(() => {
-    if (!isHovered) {
-      startTimer();
-    } else {
-      clearTimer();
-    }
-    return clearTimer;
-  }, [isHovered, startTimer, clearTimer]);
+  const scheduleDismiss = useCallback(() => {
+    clearTimer();
+    startedAtRef.current = Date.now();
+    timerRef.current = window.setTimeout(
+      () => onDismiss(toast.id),
+      remainingRef.current,
+    );
+  }, [clearTimer, onDismiss, toast.id]);
 
-  function onPointerDown(e) {
-    if (e.target.closest("button")) return;
-    dragRef.current = { active: true, startX: e.clientX };
-    e.currentTarget.setPointerCapture?.(e.pointerId);
+  useEffect(() => {
+    scheduleDismiss();
+    return clearTimer;
+  }, [scheduleDismiss, clearTimer]);
+
+  function onPointerDown(event) {
+    dragRef.current = { active: true, startX: event.clientX };
+    event.currentTarget.setPointerCapture?.(event.pointerId);
     clearTimer();
   }
 
-  function onPointerMove(e) {
+  function onPointerMove(event) {
     if (!dragRef.current.active) return;
-    const delta = e.clientX - dragRef.current.startX;
+    const delta = event.clientX - dragRef.current.startX;
     if (delta > 0) setDragX(delta);
   }
 
-  function onPointerUp(e) {
+  function onPointerUp(event) {
     if (!dragRef.current.active) return;
     dragRef.current.active = false;
-    const delta = e.clientX - dragRef.current.startX;
+    const delta = event.clientX - dragRef.current.startX;
     if (delta > SWIPE_THRESHOLD) {
-      onDismiss(item.id);
-    } else {
-      setDragX(0);
-      startTimer();
+      onDismiss(toast.id);
+      return;
     }
+    setDragX(0);
+    scheduleDismiss();
   }
 
-  const theme = TOAST_THEMES[item.type] || TOAST_THEMES.success;
-  const Icon = theme.icon;
-
-  const isLeaving = Boolean(item.leaving);
-  const stackOffset = Math.min(index, 2) * 8;
-  const scale = 1 - Math.min(index, 2) * 0.04;
-  const opacity = isLeaving ? 0 : shown ? 1 - Math.min(index, 2) * 0.15 : 0;
+  const style = TOAST_STYLES[toast.type] || TOAST_STYLES.success;
+  const Icon = style.icon;
+  const offsetX = leaving ? 28 : shown ? dragX : 28;
 
   return (
     <div
-      role="alert"
+      role="status"
       aria-live="polite"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onMouseEnter={clearTimer}
+      onMouseLeave={() => {
+        if (!dragRef.current.active) scheduleDismiss();
+      }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
       style={{
-        transform: `translate3d(${dragX}px, ${stackOffset}px, 0) scale(${scale})`,
-        opacity,
+        transform: `translateX(${offsetX}px)`,
+        opacity: shown && !leaving ? 1 : 0,
         touchAction: "none",
       }}
-      className="pointer-events-auto relative flex w-full max-w-[23rem] items-start gap-3 overflow-hidden rounded-2xl border border-edge bg-surface/95 p-4 text-fg shadow-xl backdrop-blur-xl transition-all duration-200 ease-out select-none"
+      className={`pointer-events-auto flex w-full items-center gap-3 overflow-hidden rounded-xl border bg-surface p-3.5 text-sm shadow-2xl transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none ${style.className}`}
     >
-      {/* Top subtle glow line */}
-      <div
-        className={`absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r ${theme.accentGlow}`}
-      />
-
-      {/* Status icon badge */}
-      <div
-        className={`grid h-8 w-8 flex-none place-items-center rounded-xl border ${theme.badgeBg}`}
+      <span
+        className={`grid h-9 w-9 flex-none place-items-center rounded-lg ${style.iconClassName}`}
       >
-        <Icon size={17} strokeWidth={2.2} />
-      </div>
-
-      {/* Text body */}
-      <div className="min-w-0 flex-1 pt-0.5">
-        <p className="text-sm font-semibold tracking-tight text-fg leading-snug">
-          {item.title}
-        </p>
-        {item.description && (
-          <p className="mt-1 text-xs text-muted leading-relaxed">
-            {item.description}
-          </p>
-        )}
-      </div>
-
-      {/* Close button */}
+        <Icon size={18} aria-hidden="true" />
+      </span>
+      <p className="min-w-0 flex-1 break-words text-fg">{toast.message}</p>
       <button
         type="button"
-        onClick={() => onDismiss(item.id)}
-        aria-label="Close notification"
-        className="focus-ring flex-none -mr-1 -mt-1 grid h-7 w-7 place-items-center rounded-lg text-muted transition hover:bg-surface2 hover:text-fg"
+        onClick={() => onDismiss(toast.id)}
+        aria-label="Dismiss notification"
+        className="focus-ring grid h-8 w-8 flex-none place-items-center rounded-md text-muted transition hover:bg-surface2 hover:text-fg"
       >
-        <X size={14} />
+        <X size={16} aria-hidden="true" />
       </button>
     </div>
   );
@@ -172,32 +142,42 @@ export default function ToastViewport() {
   const [toasts, setToasts] = useState([]);
 
   const dismiss = useCallback((id) => {
-    setToasts((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, leaving: true } : t))
+    setToasts((current) =>
+      current.map((toast) =>
+        toast.id === id ? { ...toast, leaving: true } : toast,
+      ),
     );
-    setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 180);
+    window.setTimeout(() => {
+      setToasts((current) => current.filter((toast) => toast.id !== id));
+    }, 220);
   }, []);
 
   useEffect(() => {
     return subscribeToToasts((incoming) => {
-      setToasts((prev) => [incoming, ...prev].slice(0, MAX_VISIBLE_STACK));
+      const message = incoming?.message;
+      if (typeof message !== "string" || !message.trim()) return;
+      const type = TOAST_TYPES.includes(incoming.type) ? incoming.type : "success";
+      setToasts((current) =>
+        [
+          { id: incoming.id, message: message.trim(), type },
+          ...current,
+        ].slice(0, MAX_STACK),
+      );
     });
   }, []);
 
-  if (toasts.length === 0) return null;
+  if (!toasts.length) return null;
 
   return (
     <aside
       aria-label="Notifications"
-      className="pointer-events-none fixed inset-x-4 top-4 z-[9999] flex flex-col items-end gap-2.5 sm:inset-x-auto sm:right-6 sm:top-6 sm:w-auto"
+      className="pointer-events-none fixed inset-x-3 top-3 z-[130] flex flex-col gap-2 sm:inset-x-auto sm:right-5 sm:top-5 sm:w-[24rem]"
     >
-      {toasts.map((item, idx) => (
+      {toasts.map((toast) => (
         <ToastCard
-          key={item.id}
-          item={item}
-          index={idx}
+          key={toast.id}
+          toast={toast}
+          leaving={Boolean(toast.leaving)}
           onDismiss={dismiss}
         />
       ))}
