@@ -1,5 +1,6 @@
 "use client";
 import { Suspense, useState } from "react";
+import Brand from "@/components/layout/Brand";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CheckCircle2, LoaderCircle, MailCheck, TerminalSquare, TriangleAlert } from "lucide-react";
 import Button from "@/components/ui/Button";
@@ -32,7 +33,7 @@ function ConfirmEmailInner() {
       <div className="mb-6 flex items-center gap-2">
         <TerminalSquare size={22} className="text-azure-500" />
         <span className="font-display text-lg font-bold tracking-tight">
-          CODEX <span className="text-azure-500">AI</span>
+          <Brand />
         </span>
       </div>
       <div className="w-full max-w-md rounded-2xl border border-edge bg-surface p-6 sm:p-8">

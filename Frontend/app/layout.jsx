@@ -1,16 +1,17 @@
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Sora, Figtree, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { AuthProvider } from "@/context/AuthContext";
 import RobotWidget from "@/components/robot/RobotWidget";
 import CookieNotice from "@/components/layout/CookieNotice";
+import HolidaySky from "@/components/layout/HolidaySky";
 import ToastViewport from "@/components/ui/ToastViewport";
-const display = Space_Grotesk({
+const display = Sora({
   subsets: ["latin"],
   variable: "--font-display",
   weight: ["500", "700"],
 });
-const body = Inter({ subsets: ["latin"], variable: "--font-body" });
+const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
 const mono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
@@ -20,11 +21,17 @@ const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://codex-ai.site"
 ).replace(/\/+$/, "");
 
-const SITE_NAME = "CODEX AI";
-const TITLE = "CODEX AI — Multifunctional WhatsApp Bot";
+const SITE_NAME = "Astralena AI";
+const TITLE = "Astralena AI — Multifunctional WhatsApp Bot";
 const DESCRIPTION =
-  "CODEX AI is a multifunctional WhatsApp bot: pair a session, deploy in minutes, and browse a growing library of free plugins with community support.";
+  "Astralena AI is a multifunctional WhatsApp bot: pair a session, deploy in minutes, and browse a growing library of free plugins with community support.";
 const OG_IMAGE = `${siteUrl}/codex-robot.png`;
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0b0d17",
+};
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -36,7 +43,7 @@ export const metadata = {
   applicationName: SITE_NAME,
   keywords: [
     "WhatsApp bot",
-    "CODEX AI",
+    "Astralena AI",
     "WhatsApp bot plugins",
     "multifunctional WhatsApp bot",
     "bot session pairing",
@@ -63,7 +70,7 @@ export const metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: siteUrl,
-    images: [{ url: OG_IMAGE, width: 1024, height: 1024, alt: "CODEX AI robot mark" }],
+    images: [{ url: OG_IMAGE, width: 1024, height: 1024, alt: "Astralena AI robot mark" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -78,7 +85,7 @@ export const metadata = {
   },
 };
 
-// Structured data so Google can show CODEX AI as a known site/app
+// Structured data so Google can show Astralena AI as a known site/app
 // with a sitelinks search box for the plugin library.
 const jsonLd = [
   {
@@ -119,9 +126,8 @@ export default function RootLayout({ children }) {
       >
 
         <ThemeProvider>
-
           <AuthProvider>
-
+            <HolidaySky />
             {children}
             <RobotWidget />
             <CookieNotice />

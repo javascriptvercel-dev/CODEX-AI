@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import SupportModal from "@/components/modals/SupportModal";
-export default function SupportLink({ children = "CODEX AI Support" }) {
+export default function SupportLink({ children = "Astralena AI Support" }) {
   const [open, setOpen] = useState(false);
   return (
     <>

@@ -32,12 +32,12 @@ const safeSubject = (value) => String(value).replace(/[\r\n]+/g, " ").slice(0, 1
 
 const renderEmail = ({
   preheader,
-  eyebrow = "CODEX AI",
+  eyebrow = "Astralena AI",
   heading,
   intro,
   details = [],
   action,
-  footer = "This is an automated message from CODEX AI.",
+  footer = "This is an automated message from Astralena AI.",
 }) => {
   const detailRows = details
     .map(
@@ -46,10 +46,10 @@ const renderEmail = ({
     )
     .join("");
   const actionHtml = action
-    ? `<table role="presentation" cellspacing="0" cellpadding="0" style="margin:24px 0 8px;"><tr><td style="border-radius:8px;background:#2563eb;"><a href="${escapeHtml(action.url)}" style="display:inline-block;padding:12px 20px;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;">${escapeHtml(action.label)}</a></td></tr></table>`
+    ? `<table role="presentation" cellspacing="0" cellpadding="0" style="margin:24px 0 8px;"><tr><td style="border-radius:8px;background:#c8213f;"><a href="${escapeHtml(action.url)}" style="display:inline-block;padding:12px 20px;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;">${escapeHtml(action.label)}</a></td></tr></table>`
     : "";
 
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:0;background:#f3f6fa;font-family:Arial,Helvetica,sans-serif;color:#172033;"><div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${escapeHtml(preheader)}</div><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:32px 12px;background:#f3f6fa;"><tr><td align="center"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;border:1px solid #e3e9f1;border-radius:12px;background:#ffffff;"><tr><td style="padding:26px 32px;border-bottom:1px solid #e8edf3;"><div style="color:#172033;font-size:16px;font-weight:700;letter-spacing:.02em;">CODEX AI</div></td></tr><tr><td style="padding:32px;"><div style="margin-bottom:10px;color:#2563eb;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;">${escapeHtml(eyebrow)}</div><h1 style="margin:0 0 14px;color:#172033;font-size:24px;line-height:1.3;">${escapeHtml(heading)}</h1><p style="margin:0;color:#475569;font-size:15px;line-height:1.7;">${escapeHtml(intro).replace(/\r?\n/g, "<br>")}</p>${detailRows ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:24px;border:1px solid #e8edf3;border-radius:8px;">${detailRows}</table>` : ""}${actionHtml}<p style="margin:24px 0 0;color:#64748b;font-size:13px;line-height:1.6;">${escapeHtml(footer)}</p></td></tr><tr><td style="padding:18px 32px;border-top:1px solid #e8edf3;color:#94a3b8;font-size:12px;line-height:1.5;">CODEX AI &middot; Automated email</td></tr></table></td></tr></table></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:0;background:#f3f6fa;font-family:Arial,Helvetica,sans-serif;color:#172033;"><div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${escapeHtml(preheader)}</div><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:32px 12px;background:#f3f6fa;"><tr><td align="center"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;border:1px solid #e3e9f1;border-radius:12px;background:#ffffff;"><tr><td style="padding:26px 32px;border-bottom:1px solid #e8edf3;"><div style="color:#172033;font-size:16px;font-weight:700;letter-spacing:.02em;">Astralena AI</div></td></tr><tr><td style="padding:32px;"><div style="margin-bottom:10px;color:#c8213f;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;">${escapeHtml(eyebrow)}</div><h1 style="margin:0 0 14px;color:#172033;font-size:24px;line-height:1.3;">${escapeHtml(heading)}</h1><p style="margin:0;color:#475569;font-size:15px;line-height:1.7;">${escapeHtml(intro).replace(/\r?\n/g, "<br>")}</p>${detailRows ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:24px;border:1px solid #e8edf3;border-radius:8px;">${detailRows}</table>` : ""}${actionHtml}<p style="margin:24px 0 0;color:#64748b;font-size:13px;line-height:1.6;">${escapeHtml(footer)}</p></td></tr><tr><td style="padding:18px 32px;border-top:1px solid #e8edf3;color:#94a3b8;font-size:12px;line-height:1.5;">Astralena AI &middot; Automated email</td></tr></table></td></tr></table></body></html>`;
 };
 
 const formatDetailsAsText = (details) =>
@@ -120,7 +120,7 @@ export const notifyAdminsOfSubmission = (submission, creator) => {
   return sendAdminAlert({
     subject: `Plugin submitted for review: ${pluginName}`,
     heading: "A new plugin is ready for review",
-    intro: "A creator has submitted a plugin to CODEX AI. Review the details below.",
+    intro: "A creator has submitted a plugin to Astralena AI. Review the details below.",
     details: [
       { label: "Plugin name", value: pluginName },
       { label: "Description", value: submission.description || "No description provided." },
@@ -135,9 +135,9 @@ export const notifyAdminsOfSubmission = (submission, creator) => {
 export const notifyAdminsOfSuggestion = (suggestion, creator) => {
   const creatorName = creator?.full_name || creator?.email || suggestion.email || "Unknown user";
   return sendAdminAlert({
-    subject: `New CODEX AI suggestion from ${creatorName}`,
+    subject: `New Astralena AI suggestion from ${creatorName}`,
     heading: "A new product suggestion was submitted",
-    intro: "A community member shared an idea for CODEX AI.",
+    intro: "A community member shared an idea for Astralena AI.",
     details: [
       { label: "Suggestion", value: suggestion.idea || "No suggestion provided." },
       { label: "Submitted by", value: creatorName },
@@ -169,7 +169,7 @@ export const notifyPluginCreatorOfDecision = async (submission, status, note) =>
     ? "Your plugin has been approved"
     : "Your plugin submission was not approved";
   const intro = approved
-    ? `${greeting} Good news - your plugin has been approved and is now part of CODEX AI. Thank you for contributing to the community.`
+    ? `${greeting} Good news - your plugin has been approved and is now part of Astralena AI. Thank you for contributing to the community.`
     : `${greeting} Thank you for submitting your plugin. After review, it was not approved at this time.${rejectionReason ? " Please see the review note below." : ""}`;
   const details = [
     { label: "Plugin name", value: title },
@@ -177,13 +177,13 @@ export const notifyPluginCreatorOfDecision = async (submission, status, note) =>
       ? [{ label: "Review note", value: rejectionReason }]
       : []),
   ];
-  const text = `${heading}\n\n${intro}\n\n${formatDetailsAsText(details)}\n\nThe CODEX AI team`;
+  const text = `${heading}\n\n${intro}\n\n${formatDetailsAsText(details)}\n\nThe Astralena AI team`;
   const html = renderEmail({
     preheader: `${heading}: ${title}`,
     heading,
     intro,
     details,
-    footer: "The CODEX AI team",
+    footer: "The Astralena AI team",
   });
   const { error } = await resend.emails.send({
     from: env.resend.from,
@@ -209,7 +209,7 @@ export const notifyUserOfPremiumExpiry = async (user, expiresAt, daysBefore) => 
   const dayLabel = daysBefore === 1 ? "1 day" : `${daysBefore} days`;
   const heading = `Your Premium access expires in ${dayLabel}`;
   const greeting = user.full_name ? `Hi ${user.full_name},` : "Hello,";
-  const intro = `${greeting} this is a reminder that your CODEX AI Premium access is scheduled to expire soon. You can keep using Premium features by contacting the CODEX AI team before it expires.`;
+  const intro = `${greeting} this is a reminder that your Astralena AI Premium access is scheduled to expire soon. You can keep using Premium features by contacting the Astralena AI team before it expires.`;
   const expiry = formatAlertDate(expiresAt);
   const dashboardUrl = `${env.frontendUrl.replace(/\/+$/, "")}/dashboard`;
   const details = [{ label: "Premium expires", value: expiry }];
@@ -239,8 +239,8 @@ export const sendPasswordResetEmail = async (user, resetUrl) => {
   const resend = getClient();
   if (!resend) throw new Error("Email sending is not configured.");
 
-  const heading = "Reset your CODEX AI password";
-  const intro = "We received a request to reset the password for your CODEX AI account. Use the button below to choose a new password.";
+  const heading = "Reset your Astralena AI password";
+  const intro = "We received a request to reset the password for your Astralena AI account. Use the button below to choose a new password.";
   const expiry = "This link expires in 1 hour. If you did not request a password reset, you can ignore this email; your password will remain unchanged.";
   const html = renderEmail({
     preheader: "Use this secure link to reset your password.",
@@ -249,7 +249,7 @@ export const sendPasswordResetEmail = async (user, resetUrl) => {
     action: { label: "Reset password", url: resetUrl },
     footer: expiry,
   });
-  const text = `${heading}\n\n${intro}\n\nReset your password: ${resetUrl}\n\n${expiry}\n\nThe CODEX AI team`;
+  const text = `${heading}\n\n${intro}\n\nReset your password: ${resetUrl}\n\n${expiry}\n\nThe Astralena AI team`;
   const { error } = await resend.emails.send({
     from: env.resend.supportFrom,
     to: user.email,
@@ -268,8 +268,8 @@ export const sendEmailChangeConfirmation = async (user, newEmail, confirmUrl) =>
   const resend = getClient();
   if (!resend) throw new Error("Email sending is not configured.");
 
-  const heading = "Confirm your new CODEX AI email";
-  const intro = `We received a request to change the email on your CODEX AI account to ${newEmail}. Use the button below to confirm this address.`;
+  const heading = "Confirm your new Astralena AI email";
+  const intro = `We received a request to change the email on your Astralena AI account to ${newEmail}. Use the button below to confirm this address.`;
   const expiry = "This link expires in 24 hours. If you did not request this change, you can ignore this email; your account email will stay the same.";
   const html = renderEmail({
     preheader: "Confirm your new email address.",
@@ -278,7 +278,7 @@ export const sendEmailChangeConfirmation = async (user, newEmail, confirmUrl) =>
     action: { label: "Confirm new email", url: confirmUrl },
     footer: expiry,
   });
-  const text = `${heading}\n\n${intro}\n\nConfirm: ${confirmUrl}\n\n${expiry}\n\nThe CODEX AI team`;
+  const text = `${heading}\n\n${intro}\n\nConfirm: ${confirmUrl}\n\n${expiry}\n\nThe Astralena AI team`;
   const { error } = await resend.emails.send({
     from: env.resend.supportFrom,
     to: newEmail,
@@ -296,16 +296,16 @@ export const sendAccountDeletionConfirmation = async (user, confirmUrl) => {
   if (!resend) throw new Error("Email sending is not configured.");
 
   const heading = "Confirm account deletion";
-  const intro = "We received a request to permanently delete your CODEX AI account. Confirm only if you made this request.";
+  const intro = "We received a request to permanently delete your Astralena AI account. Confirm only if you made this request.";
   const expiry = "This link expires in 1 hour. If you did not request account deletion, you can ignore this email. Your account will remain active.";
   const html = renderEmail({
-    preheader: "Confirm your CODEX AI account deletion.",
+    preheader: "Confirm your Astralena AI account deletion.",
     heading,
     intro,
     action: { label: "Confirm account deletion", url: confirmUrl },
     footer: expiry,
   });
-  const text = `${heading}\n\n${intro}\n\nConfirm account deletion: ${confirmUrl}\n\n${expiry}\n\nThe CODEX AI team`;
+  const text = `${heading}\n\n${intro}\n\nConfirm account deletion: ${confirmUrl}\n\n${expiry}\n\nThe Astralena AI team`;
   const { error } = await resend.emails.send({
     from: env.resend.supportFrom,
     to: user.email,

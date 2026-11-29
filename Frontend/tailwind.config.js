@@ -6,13 +6,13 @@ module.exports = {
     extend: {
       borderRadius: {
         none: "0px",
-        sm: "2px",
-        DEFAULT: "3px",
-        md: "3px",
-        lg: "4px",
-        xl: "4px",
-        "2xl": "5px",
-        "3xl": "6px",
+        sm: "4px",
+        DEFAULT: "6px",
+        md: "8px",
+        lg: "10px",
+        xl: "14px",
+        "2xl": "18px",
+        "3xl": "24px",
       },
       colors: {
         ink: {
@@ -30,6 +30,8 @@ module.exports = {
           500: "var(--azure-500)",
           600: "var(--azure-600)",
         },
+        gold: "var(--gold)",
+        pine: "var(--pine)",
         edge: "var(--edge)",
         surface: "var(--surface)",
         surface2: "var(--surface-2)",
@@ -50,7 +52,7 @@ module.exports = {
         mono: ["var(--font-mono)", "monospace"],
       },
       boxShadow: {
-        glow: "0 0 0 1px var(--edge), 0 12px 40px -12px rgba(47, 111, 237, 0.35)",
+        glow: "0 0 0 1px var(--edge), 0 12px 40px -12px var(--glow)",
       },
       keyframes: {
         blink: { "0%, 49%": { opacity: 1 }, "50%, 100%": { opacity: 0 } },

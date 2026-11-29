@@ -53,7 +53,7 @@ export default function GenerateConsole() {
         number: number.trim(),
         session: session.trim(),
         apiBase: API_URL,
-        botname: botname.trim() || "CODEX AI",
+        botname: botname.trim() || "Astralena AI",
         prefix: prefix.trim() || ".",
         mode: publicMode ? "public" : "private",
         autoread: autoread ? "true" : "false",
@@ -103,7 +103,7 @@ export default function GenerateConsole() {
             autoComplete="off"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. CODEX"
+            placeholder="e.g. ASTRALENA"
             className="rounded-lg border border-edge bg-surface2 px-3 py-2.5 text-sm outline-none transition focus:border-2 focus:border-azure-500 placeholder:text-muted/70"
           />
         </label>
@@ -174,7 +174,7 @@ export default function GenerateConsole() {
                 autoComplete="off"
                 value={botname}
                 onChange={(e) => setBotname(e.target.value)}
-                placeholder="CODEX AI"
+                placeholder="Astralena AI"
                 className="rounded-lg border border-edge bg-surface2 px-3 py-2.5 text-sm outline-none transition focus:border-2 focus:border-azure-500 placeholder:text-muted/70"
               />
             </label>

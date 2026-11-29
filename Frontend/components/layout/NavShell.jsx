@@ -42,7 +42,7 @@ export default function NavShell({
   return (
     <header
       className={[
-        "sticky top-0 z-40 border-b border-edge bg-surface shadow-sm shadow-black/10",
+        "nav-lights sticky top-0 z-40 border-b border-edge bg-surface shadow-sm shadow-black/10",
         headerClassName,
       ]
         .filter(Boolean)

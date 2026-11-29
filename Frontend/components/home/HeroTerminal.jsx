@@ -56,7 +56,7 @@ export default function HeroTerminal() {
 
         <p className="break-all">
 
-          <span className="text-white/40">codex@bot</span>
+          <span className="text-white/40">astralena@bot</span>
           <span className="text-white/20">:~$</span> {text}
           <span className="terminal-caret animate-blink h-4 align-middle" />
         </p>

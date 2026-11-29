@@ -1,18 +1,20 @@
 import Link from "next/link";
 import { CalendarDays, User } from "lucide-react";
 import VerifiedBadge from "@/components/ui/VerifiedBadge";
+import HolidayCardIcon from "@/components/ui/HolidayCardIcon";
 
-export default function PluginCard({ plugin }) {
+export default function PluginCard({ plugin, holidayIconIndex = 0 }) {
   const id = plugin?.id;
   if (!id) return null;
 
  return (
   <Link
     href={`/plugins/${id}`}
-    className="focus-ring group flex h-full min-h-[180px] min-w-0 flex-col rounded-xl border border-edge bg-surface p-5 transition duration-200 hover:-translate-y-0.5 hover:border-azure-500/40 hover:bg-surface2 hover:shadow-glow"
+    className="focus-ring group relative flex h-full min-h-[180px] min-w-0 flex-col rounded-xl border border-edge bg-surface p-5 transition duration-200 hover:-translate-y-0.5 hover:border-azure-500/40 hover:bg-surface2 hover:shadow-glow"
     aria-label={`Open ${plugin.name || "plugin"}`}
   >
-    <h3 className="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap font-display text-xl font-bold leading-tight tracking-[-0.02em]">
+    <HolidayCardIcon index={holidayIconIndex} />
+    <h3 className="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap pr-9 font-display text-xl font-bold leading-tight tracking-[-0.02em]">
       {plugin.name || "Untitled plugin"}
     </h3>
 

@@ -2,7 +2,7 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Log in",
-  description: "Log in to continue to your CODEX AI destination.",
+  description: "Log in to continue to your Astralena AI destination.",
   path: "/login",
   noIndex: true,
 });
