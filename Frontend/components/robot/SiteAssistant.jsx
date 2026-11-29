@@ -162,9 +162,9 @@ function answerQuestion(question, pathname, approvedFaqs = []) {
     };
   }
 
-  if (/what can|what do|this site|codex/.test(normalized)) {
+  if (/what can|what do|this site|codex|astralena/.test(normalized)) {
     return {
-      text: "CODEX AI helps you pair a WhatsApp session, configure and deploy the bot, browse community plugins, and use bot-related tools. Pick a quick question below or ask me about one of those areas.",
+      text: "Astralena AI helps you pair a WhatsApp session, configure and deploy the bot, browse community plugins, and use bot-related tools. Pick a quick question below or ask me about one of those areas.",
       link: null,
     };
   }
@@ -337,7 +337,7 @@ export default function SiteAssistant({ open, onClose, askRequest }) {
     <section
       id="site-assistant-panel"
       role="dialog"
-      aria-label="CODEX AI site assistant"
+      aria-label="Astralena AI site assistant"
       aria-modal="false"
       className={`fixed bottom-24 right-3 z-50 flex max-h-[min(36rem,calc(100dvh-7rem))] w-[min(24rem,calc(100vw-1.5rem))] origin-bottom-right flex-col overflow-hidden rounded-2xl border border-edge bg-surface shadow-2xl transition duration-200 sm:bottom-28 sm:right-5 ${
         open
@@ -352,10 +352,10 @@ export default function SiteAssistant({ open, onClose, askRequest }) {
         </span>
         <div className="min-w-0 flex-1">
           <h2 className="flex items-center gap-1.5 text-sm font-bold text-fg">
-            CODEX AI Assistant
-            <VerifiedBadge size={15} label="Verified CODEX AI assistant" />
+            Astralena AI Assistant
+            <VerifiedBadge size={15} label="Verified Astralena AI assistant" />
           </h2>
-          <p className="text-xs text-muted">Help with CODEX AI and the site</p>
+          <p className="text-xs text-muted">Help with Astralena AI and the site</p>
         </div>
         <button
           type="button"
@@ -376,7 +376,7 @@ export default function SiteAssistant({ open, onClose, askRequest }) {
         <div className="max-w-[92%] rounded-2xl rounded-tl-sm bg-surface2 px-3.5 py-3 text-sm leading-5 text-fg">
           {pageKey === "deploy"
             ? "Hello. I can guide you through the deployment options on this page. What would you like to configure?"
-            : "Hello. I can help you navigate CODEX AI. What would you like help with?"}
+            : "Hello. I can help you navigate Astralena AI. What would you like help with?"}
         </div>
 
         {messages.map((message) => (

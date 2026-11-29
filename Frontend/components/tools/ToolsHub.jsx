@@ -4,6 +4,7 @@ import { Lightbulb, Search, Wrench } from "lucide-react";
 import Container from "@/components/ui/Container";
 import PageHeader from "@/components/ui/PageHeader";
 import StateBlock from "@/components/ui/StateBlock";
+import HolidayCardIcon from "@/components/ui/HolidayCardIcon";
 import { tools } from "@/lib/tools";
 import ToolCard from "./ToolCard";
 
@@ -92,13 +93,14 @@ export default function ToolsHub() {
                 className="min-w-0 animate-rise"
                 style={{ animationDelay: `${Math.min(index, 8) * 60}ms` }}
               >
-                <ToolCard tool={tool} />
+                <ToolCard tool={tool} holidayIconIndex={index} />
               </li>
             ))}
 
             {!query ? (
               <li className="min-w-0">
-                <div className="flex h-full min-h-[240px] flex-col items-center justify-center rounded-xl border border-dashed border-edge p-6 text-center transition hover:border-azure-500/60 hover:bg-surface">
+                <div className="group relative flex h-full min-h-[240px] flex-col items-center justify-center rounded-xl border border-dashed border-edge p-6 text-center transition hover:border-azure-500/60 hover:bg-surface">
+                  <HolidayCardIcon index={visible.length} />
                   <span className="grid h-11 w-11 place-items-center rounded-lg bg-azure-500/10 text-azure-500">
                     <Lightbulb size={19} aria-hidden="true" />
                   </span>

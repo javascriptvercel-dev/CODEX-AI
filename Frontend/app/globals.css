@@ -1,48 +1,94 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+/* Astralena AI: deep-space black, cyan accents, and nebula-purple highlights. */
 :root {
-  --ink-950: #05070c;
-  --ink-900: #0b1120;
-  --ink-800: #121b2e;
-  --ink-700: #1b2740;
-  --paper-50: #e9edf4;
-  --paper-100: #e1e6ef;
-  --azure-300: #69afff;
-  --azure-500: #005fcc;
-  --azure-600: #0047a3;
+  --ink-950: #0b0d17;
+  --ink-900: #1a1f3d;
+  --ink-800: #242a4b;
+  --ink-700: #31375d;
+  --paper-50: #e8eefb;
+  --paper-100: #dde5f6;
+  --azure-300: #70efff;
+  --azure-500: #00e5ff;
+  --azure-600: #00b8d4;
+  --accent-text: #00d4ff;
+  --gold: #7b2fff;
+  --pine: #9b70ff;
   --surface: var(--ink-900);
   --surface-2: var(--ink-800);
-  --code-surface: #05070c;
-  --code-text: #dbeafe;
-  --code-accent: #69afff;
-  --code-muted: #77839c;
-  --code-placeholder: rgba(219, 234, 254, 0.38);
-  --edge: rgba(143, 180, 255, 0.14);
-  --text: #eef2ff;
-  --text-muted: #8b97b8;
+  --code-surface: #080b19;
+  --code-text: #ffffff;
+  --code-accent: #00e5ff;
+  --code-muted: #929bbd;
+  --code-placeholder: rgba(255, 255, 255, 0.38);
+  --edge: rgba(123, 47, 255, 0.2);
+  --text: #ffffff;
+  --text-muted: #a6aecb;
   --bg: var(--ink-950);
+  --glow: rgba(0, 229, 255, 0.28);
+  --focus: #00e5ff;
+  --tree-line: rgba(112, 239, 255, 0.55);
+  --tree-node: #ffffff;
+  --orn-red: #ff6b8c;
+  --orn-gold: #00e5ff;
+  --orn-green: #9b70ff;
+  --title-from: #ffffff;
+  --title-to: #70efff;
+  --nebula-a: rgba(123, 47, 255, 0.24);
+  --nebula-b: rgba(0, 212, 255, 0.1);
+  --nebula-c: rgba(123, 47, 255, 0.12);
+  --star-a: #ffffff;
+  --star-b: #ffe9b0;
+  --star-c: #ffd0d8;
+  --flake: rgba(255, 255, 255, 0.85);
+  --stars-opacity: 1;
 }
 [data-theme="light"] {
-  --surface: #f1f3f8;
-  --surface-2: #e3e8f1;
-  --code-surface: #e7ebf2;
-  --code-text: #17243a;
-  --code-accent: #064ea6;
-  --code-muted: #61708a;
-  --code-placeholder: rgba(23, 36, 58, 0.48);
-  --edge: rgba(11, 17, 32, 0.13);
-  --text: #17243a;
-  --text-muted: #526078;
+  --surface: #f8faff;
+  --surface-2: #e6ecf9;
+  --code-surface: #e4eaf8;
+  --code-text: #1b1f45;
+  --code-accent: #a3182f;
+  --code-muted: #5a6288;
+  --code-placeholder: rgba(27, 31, 69, 0.48);
+  --edge: rgba(27, 31, 69, 0.14);
+  --text: #1b1f45;
+  --text-muted: #50577f;
   --bg: var(--paper-50);
+  --azure-300: #d4486a;
+  --azure-500: #c8213f;
+  --azure-600: #9f1632;
+  --accent-text: #c8213f;
+  --gold: #8a5a00;
+  --pine: #0e8a62;
+  --glow: rgba(200, 33, 63, 0.28);
+  --focus: #c8213f;
+  --tree-line: rgba(27, 31, 69, 0.42);
+  --tree-node: #1b1f45;
+  --orn-red: #d9254a;
+  --orn-gold: #d99a14;
+  --orn-green: #12a574;
+  --title-from: #1b1f45;
+  --title-to: #c8213f;
+  --nebula-a: rgba(150, 120, 235, 0.22);
+  --nebula-b: rgba(235, 90, 120, 0.14);
+  --nebula-c: rgba(60, 190, 160, 0.14);
+  --flake: rgba(90, 120, 220, 0.5);
+  --stars-opacity: 0;
 }
 * {
   border-color: var(--edge);
 }
+html {
+  background: var(--bg);
+}
 html,
 body {
-  background: var(--bg);
   color: var(--text);
+}
+body {
+  background: transparent;
 }
 body {
   font-family: var(--font-body), sans-serif;
@@ -60,7 +106,7 @@ body {
   outline: none;
 }
 .focus-ring:focus-visible {
-  outline: 2px solid var(--azure-500);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 .terminal-caret {
@@ -143,7 +189,7 @@ img {
   max-width: 100%;
 }
 ::selection {
-  background: color-mix(in srgb, var(--azure-500) 28%, transparent);
+  background: color-mix(in srgb, var(--gold) 32%, transparent);
   color: var(--text);
 }
 @media (max-width: 639px) {
@@ -209,4 +255,472 @@ textarea {
 }
 summary {
   -webkit-tap-highlight-color: transparent;
+}
+
+
+/* ------------------------------------------------------------------
+   Night-sky atmosphere. Four fixed layers sit behind all content:
+   nebula glow, static stars, twinkling stars, drifting snow.
+   Pages that paint `bg-bg` stay see-through so the sky shows.
+------------------------------------------------------------------- */
+.bg-bg {
+  background-color: transparent;
+}
+/* Cranberry fills carry white text; cranberry text needs a brighter tint. */
+.text-azure-500,
+.hover\:text-azure-500:hover {
+  color: var(--accent-text);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -4;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 88% -6%, var(--nebula-a), transparent 62%),
+    radial-gradient(46rem 34rem at 2% 14%, var(--nebula-b), transparent 64%),
+    radial-gradient(52rem 36rem at 68% 108%, var(--nebula-c), transparent 62%),
+    var(--bg);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  opacity: var(--stars-opacity);
+  background-image:
+    radial-gradient(circle at 20px 30px, var(--star-a) 0.6px, transparent 1.5px),
+    radial-gradient(circle at 96px 126px, var(--star-a) 0.5px, transparent 1.3px),
+    radial-gradient(circle at 168px 74px, var(--star-b) 0.9px, transparent 1.9px),
+    radial-gradient(circle at 236px 198px, var(--star-a) 0.5px, transparent 1.3px),
+    radial-gradient(circle at 318px 112px, var(--star-a) 0.8px, transparent 1.7px),
+    radial-gradient(circle at 64px 262px, var(--star-c) 0.7px, transparent 1.6px),
+    radial-gradient(circle at 280px 276px, var(--star-b) 0.6px, transparent 1.4px);
+  background-size: 340px 300px;
+}
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  opacity: var(--stars-opacity);
+  background-image:
+    radial-gradient(circle at 44px 88px, var(--star-b) 1.1px, transparent 2.4px),
+    radial-gradient(circle at 210px 40px, var(--star-a) 1px, transparent 2.2px),
+    radial-gradient(circle at 330px 230px, var(--star-c) 1.2px, transparent 2.6px),
+    radial-gradient(circle at 120px 310px, var(--star-a) 0.9px, transparent 2px);
+  background-size: 410px 360px;
+  animation: star-twinkle 7s ease-in-out infinite;
+}
+html::after {
+  content: "";
+  position: fixed;
+  top: -420px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(circle at 40px 60px, var(--flake) 1.4px, transparent 2.6px),
+    radial-gradient(circle at 190px 250px, var(--flake) 1px, transparent 2.2px),
+    radial-gradient(circle at 330px 120px, var(--flake) 1.8px, transparent 3px),
+    radial-gradient(circle at 110px 360px, var(--flake) 1.2px, transparent 2.4px);
+  background-size: 420px 420px;
+  will-change: transform;
+  animation: snow-fall 46s linear infinite;
+}
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: calc(var(--stars-opacity) * 0.45);
+  }
+  50% {
+    opacity: var(--stars-opacity);
+  }
+}
+@keyframes snow-fall {
+  to {
+    transform: translate3d(0, 420px, 0);
+  }
+}
+.holiday-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  pointer-events: none;
+}
+.holiday-snowflake {
+  position: absolute;
+  top: 0;
+  left: var(--snow-x);
+  color: var(--flake);
+  font-size: var(--snow-size);
+  line-height: 1;
+  opacity: 0;
+  text-shadow: 0 0 8px var(--flake);
+  animation: holiday-snowfall var(--snow-duration) linear var(--snow-delay) infinite;
+}
+@keyframes holiday-snowfall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -8vh, 0) rotate(0);
+  }
+  8%,
+  90% {
+    opacity: var(--snow-opacity);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--snow-drift), 110vh, 0) rotate(var(--snow-spin));
+  }
+}
+/* Brand mark */
+.brand-star {
+  color: var(--gold);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--gold) 60%, transparent));
+}
+.brand-ai {
+  color: var(--gold);
+}
+.brand-bot {
+  color: var(--text-muted);
+}
+
+/* Header: a string of holiday lights hangs under the bar. */
+.nav-lights::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 7px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 10px 3px, var(--orn-red) 2.2px, transparent 3.2px),
+    radial-gradient(circle at 34px 3px, var(--orn-gold) 2.2px, transparent 3.2px),
+    radial-gradient(circle at 58px 3px, var(--orn-green) 2.2px, transparent 3.2px),
+    radial-gradient(circle at 82px 3px, var(--orn-gold) 2.2px, transparent 3.2px);
+  background-size: 96px 7px;
+  background-repeat: repeat-x;
+  animation: bulb-glow 3.6s ease-in-out infinite;
+}
+@keyframes bulb-glow {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Hero */
+.hero-planets {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-planet {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.hero-planet-saturn {
+  top: 18%;
+  left: 3%;
+  width: 30px;
+  height: 30px;
+  background:
+    radial-gradient(circle at 30% 28%, rgba(255, 247, 218, 0.95), transparent 13%),
+    radial-gradient(circle at 34% 30%, #e8c98d, #a57462 68%, #473a68);
+  box-shadow: 0 0 20px rgba(255, 212, 121, 0.22);
+  animation: planet-saturn-flyby 42s linear -19s infinite;
+}
+.hero-planet-saturn::after {
+  position: absolute;
+  top: 10px;
+  left: -9px;
+  width: 48px;
+  height: 11px;
+  border: 2px solid rgba(255, 224, 160, 0.58);
+  border-radius: 50%;
+  content: "";
+  transform: rotate(-24deg);
+}
+.hero-planet-ice {
+  top: 68%;
+  left: 76%;
+  width: 18px;
+  height: 18px;
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.9), transparent 15%),
+    radial-gradient(circle at 36% 34%, #c1e6f4, #6885be 70%, #3c416f);
+  box-shadow: 0 0 16px rgba(146, 205, 255, 0.24);
+  animation: planet-ice-flyby 54s linear -31s infinite;
+}
+@keyframes planet-saturn-flyby {
+  0% {
+    opacity: 0;
+    transform: translate3d(-5vw, -8px, 0);
+  }
+  10%,
+  82% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(105vw, 22px, 0);
+  }
+}
+@keyframes planet-ice-flyby {
+  0% {
+    opacity: 0;
+    transform: translate3d(4vw, 8px, 0);
+  }
+  12%,
+  80% {
+    opacity: 0.62;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-105vw, -18px, 0);
+  }
+}
+.hero-title {
+  background-image: linear-gradient(180deg, var(--title-from) 30%, var(--title-to) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.hero-chip {
+  border-color: color-mix(in srgb, var(--gold) 42%, transparent);
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
+  color: var(--gold);
+}
+
+/* Constellation tree: gathers, glows, and scatters in a repeating cycle. */
+.tree-halo {
+  opacity: 0.3;
+  animation: tree-halo-cycle 8s ease-in-out infinite;
+}
+.tree-constellation {
+  filter: drop-shadow(0 0 2px color-mix(in srgb, var(--orn-gold) 20%, transparent));
+  animation: tree-glow-cycle 8s ease-in-out infinite;
+}
+.tree-line {
+  stroke: var(--tree-line);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: tree-line-cycle 8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 28ms);
+}
+.tree-node {
+  fill: var(--tree-node);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tree-piece-cycle 8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 45ms);
+}
+.tree-orn {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 5px currentColor);
+  animation: tree-piece-cycle 8s ease-in-out infinite;
+  animation-delay: calc(0.15s + var(--i) * 90ms);
+}
+.tree-orn-red {
+  fill: var(--orn-red);
+  color: var(--orn-red);
+}
+.tree-orn-gold {
+  fill: var(--orn-gold);
+  color: var(--orn-gold);
+}
+.tree-orn-green {
+  fill: var(--orn-green);
+  color: var(--orn-green);
+}
+.tree-star {
+  fill: var(--orn-gold);
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  filter: drop-shadow(0 0 10px var(--orn-gold));
+  animation: tree-piece-cycle 8s ease-in-out infinite;
+  animation-delay: 0.1s;
+}
+.tree-snowflake {
+  fill: var(--flake);
+  font-size: 11px;
+  text-anchor: middle;
+  filter: drop-shadow(0 0 4px var(--flake));
+  opacity: 0;
+  animation: tree-snow-drift 5.2s ease-in-out infinite;
+  animation-delay: var(--snow-delay);
+}
+.tree-shooting-star {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tree-shooting-star 5.8s linear infinite;
+  animation-delay: var(--shooting-delay);
+}
+.tree-shooting-star path {
+  fill: none;
+  stroke: url(#tree-shooting-trail);
+  stroke-linecap: round;
+  stroke-width: 1.8;
+  filter: drop-shadow(0 0 3px var(--orn-gold));
+}
+.tree-shooting-star circle {
+  fill: white;
+  filter: drop-shadow(0 0 4px white);
+}
+@keyframes tree-line-cycle {
+  0%,
+  8% {
+    stroke-dashoffset: 1;
+  }
+  34%,
+  62% {
+    stroke-dashoffset: 0;
+  }
+  80%,
+  100% {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes tree-piece-cycle {
+  0%,
+  8%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--scatter-x), var(--scatter-y)) scale(0.35);
+  }
+  34%,
+  62% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+@keyframes tree-glow-cycle {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px color-mix(in srgb, var(--orn-gold) 20%, transparent));
+  }
+  38%,
+  58% {
+    filter: drop-shadow(0 0 15px color-mix(in srgb, var(--orn-gold) 70%, transparent));
+  }
+}
+@keyframes tree-halo-cycle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  38%,
+  58% {
+    opacity: 0.9;
+  }
+}
+@keyframes tree-snow-drift {
+  0% {
+    opacity: 0;
+    transform: translate(0, -8px);
+  }
+  20% {
+    opacity: var(--snow-opacity);
+  }
+  80% {
+    opacity: var(--snow-opacity);
+    transform: translate(8px, 34px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-5px, 54px);
+  }
+}
+@keyframes tree-shooting-star {
+  0%,
+  4% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  9% {
+    opacity: 1;
+  }
+  34%,
+  100% {
+    opacity: 0;
+    transform: translate(76px, 40px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html::before,
+  html::after,
+  .nav-lights::after,
+  .holiday-snowflake {
+    animation: none;
+  }
+  html::after {
+    transform: none;
+  }
+  .tree-line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .tree-constellation {
+    animation: none;
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--orn-gold) 45%, transparent));
+  }
+  .tree-halo {
+    animation: none;
+    opacity: 0.7;
+  }
+  .tree-node,
+  .tree-orn,
+  .tree-star {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .tree-snowflake {
+    animation: none;
+    opacity: var(--snow-opacity);
+  }
+  .tree-shooting-star {
+    animation: none;
+    display: none;
+  }
+  .holiday-sky {
+    display: none;
+  }
+  .hero-planet {
+    animation: none;
+    opacity: 0.55;
+  }
+}
+
+/* Thin themed scrollbars */
+* {
+  scrollbar-color: var(--ink-700) transparent;
+  scrollbar-width: thin;
+}
+[data-theme="light"] * {
+  scrollbar-color: #b9c3e0 transparent;
 }

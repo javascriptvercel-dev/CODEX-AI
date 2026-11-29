@@ -402,9 +402,9 @@ export default function AdminOverviewPanel() {
           </div>
           <ul className="divide-y divide-edge">
             {data.links.items.slice(0, 8).map((link) => (
-              <li key={link.id} className="flex items-center justify-between gap-3 py-3">
+              <li key={link.id} className="flex min-w-0 items-center justify-between gap-3 py-3">
                 <div className="min-w-0">
-                  <a className="inline-flex items-center gap-1 text-sm font-medium text-azure-500 hover:underline"
+                  <a className="inline-flex min-w-0 max-w-full items-center gap-1 break-all text-sm font-medium text-azure-500 hover:underline"
                     href={link.shortUrl} target="_blank" rel="noreferrer">
                     {link.shortUrl}<ExternalLink size={12} />
                   </a>

@@ -1,5 +1,6 @@
 "use client";
 import { Fragment, useEffect, useState } from "react";
+import Brand from "@/components/layout/Brand";
 import Link from "next/link";
 import { ChevronLeft, LoaderCircle, LogOut, Menu, X } from "lucide-react";
 import Avatar from "@/components/layout/Avatar";
@@ -30,17 +31,17 @@ function SidebarContent({
       <div className={`flex h-16 flex-none items-center border-b border-edge ${collapsed ? "justify-center px-2" : "justify-between px-5"}`}>
         <Link
           href="/"
-          aria-label="CODEX AI home"
+          aria-label="Astralena AI home"
           onClick={onNavigate}
-          title={collapsed ? "CODEX AI home" : undefined}
+          title={collapsed ? "Astralena AI home" : undefined}
           className="focus-ring rounded font-display text-lg font-bold tracking-tight text-fg no-underline hover:text-fg hover:no-underline"
         >
           {collapsed ? (
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-azure-500/10 text-azure-500" aria-hidden="true">
-              C
+              A
             </span>
           ) : (
-            <>CODEX <span className="ml-1 text-azure-500">AI</span></>
+            <Brand />
           )}
         </Link>
         {drawer && (
@@ -234,10 +235,10 @@ export default function DashboardShell({ sections, active, onSelect, title, chil
         </button>
         <Link
           href="/"
-          aria-label="CODEX AI home"
+          aria-label="Astralena AI home"
           className="justify-self-center font-display text-base font-bold tracking-tight text-fg no-underline hover:no-underline"
         >
-          CODEX <span className="text-azure-500">AI</span>
+          <Brand />
         </Link>
         <div className="flex items-center gap-2">
           <span className="hidden max-w-28 truncate text-right text-xs text-muted sm:block">
@@ -277,8 +278,8 @@ export default function DashboardShell({ sections, active, onSelect, title, chil
         </div>
       </div>
 
-      <main className={`transition-[padding] duration-300 ease-out ${collapsed ? "lg:pl-[72px]" : "lg:pl-72"}`}>
-        <div className="mx-auto w-full max-w-5xl px-4 pb-16 pt-7 sm:px-6 lg:px-8 lg:pt-10">{children}</div>
+      <main className={`min-w-0 transition-[padding] duration-300 ease-out ${collapsed ? "lg:pl-[72px]" : "lg:pl-72"}`}>
+        <div className="mx-auto w-full min-w-0 max-w-5xl px-4 pb-16 pt-7 sm:px-6 lg:px-8 lg:pt-10">{children}</div>
       </main>
     </div>
   );

@@ -2,7 +2,7 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Create a Plugin",
-  description: "Submit a new plugin to the CODEX AI community library.",
+  description: "Submit a new plugin to the Astralena AI community library.",
   path: "/create",
 });
 
