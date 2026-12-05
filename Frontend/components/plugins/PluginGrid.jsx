@@ -47,7 +47,7 @@ export default function PluginGrid({ plugins, loading }) {
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {plugins.map((plugin, index) => (
         <div key={plugin.id} className="h-full min-w-0 animate-rise" style={{ animationDelay: `${Math.min(index, 8) * 60}ms` }}>
-          <PluginCard plugin={plugin} holidayIconIndex={index} />
+          <PluginCard plugin={plugin} />
         </div>
       ))}
     </div>

@@ -303,10 +303,8 @@ function ConsolePageInner() {
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-azure-500">
                     Administrator account center
                   </p>
-                  <h1 className="mt-2 flex min-w-0 flex-wrap items-center gap-2 font-display text-3xl font-bold">
-                    <span className="min-w-0 break-words [overflow-wrap:anywhere]">
-                      Welcome, {user.fullName || user.email}
-                    </span>
+                  <h1 className="mt-2 flex flex-wrap items-center gap-2 font-display text-3xl font-bold">
+                    Welcome, {user.fullName || user.email}
                     <VerifiedBadge size={18} label="Verified administrator" />
                   </h1>
                   <p className="mt-1 text-sm text-muted">{user.email}</p>
@@ -358,7 +356,7 @@ function ConsolePageInner() {
             {tab === "submissions" ? (
               <div className="inline-flex items-center gap-3">
                 {statusFilter !== "pending" && (
-                  <div className="inline-flex max-w-full flex-wrap overflow-hidden rounded border border-edge">
+                  <div className="inline-flex overflow-hidden rounded border border-edge">
                     {[
                       { id: "all", label: "All" },
                       { id: "me", label: "By me" },
@@ -412,7 +410,7 @@ function ConsolePageInner() {
                       setStatusFilter(status);
                     }}
                     aria-pressed={statusFilter === status}
-                    className={`focus-ring border-l border-edge px-2 py-1.5 text-xs font-semibold capitalize transition first:border-l-0 sm:px-3 ${
+                    className={`focus-ring border-l border-edge px-3 py-1.5 text-xs font-semibold capitalize transition first:border-l-0 ${
                       statusFilter === status
                         ? "bg-azure-500 text-white"
                         : "bg-surface2 text-muted hover:text-fg"

@@ -19,7 +19,7 @@ export default function RepositoryPage() {
 
           <h1 className="font-display text-4xl font-bold uppercase tracking-tight text-fg">Explore the project</h1>
           <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
-            Review the codebase, keep up with updates, report issues, and contribute improvements to the Astralena AI ecosystem.
+            Review the codebase, keep up with updates, report issues, and contribute improvements to the CODEX AI ecosystem.
           </p>
 
           <Button

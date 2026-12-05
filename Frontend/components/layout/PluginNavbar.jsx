@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Brand from "@/components/layout/Brand";
 import { usePathname } from "next/navigation";
 import NavShell from "./NavShell";
 
@@ -43,7 +42,9 @@ export default function PluginNavbar() {
   return (
     <NavShell
       brand={
-        <Brand bot />
+        <>
+          CODEX <span className="text-fg">AI BOT</span>
+        </>
       }
       links={visibleLinks}
       renderLink={renderLink}

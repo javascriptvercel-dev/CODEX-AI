@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Wrench } from "lucide-react";
 import { isToolOpenable } from "@/lib/tools";
-import HolidayCardIcon from "@/components/ui/HolidayCardIcon";
 
 const MASK =
   "radial-gradient(ellipse 80% 90% at 50% 30%, #000 40%, transparent 100%)";
@@ -66,13 +65,12 @@ function Body({ tool, openable }) {
   );
 }
 
-export default function ToolCard({ tool, holidayIconIndex = 0 }) {
+export default function ToolCard({ tool }) {
   const openable = isToolOpenable(tool);
 
   if (!openable) {
     return (
-      <div className="group relative flex h-full min-w-0 flex-col rounded-xl border border-edge bg-surface p-4 opacity-70">
-        <HolidayCardIcon index={holidayIconIndex} />
+      <div className="flex h-full min-w-0 flex-col rounded-xl border border-edge bg-surface p-4 opacity-70">
         <Body tool={tool} openable={false} />
       </div>
     );
@@ -82,9 +80,8 @@ export default function ToolCard({ tool, holidayIconIndex = 0 }) {
     <Link
       href={`/tools/${tool.slug}`}
       aria-label={`Open ${tool.name}`}
-      className="focus-ring group relative flex h-full min-w-0 flex-col rounded-xl border border-edge bg-surface p-4 transition duration-200 hover:-translate-y-0.5 hover:border-azure-500/40 hover:bg-surface2 hover:shadow-glow"
+      className="focus-ring group flex h-full min-w-0 flex-col rounded-xl border border-edge bg-surface p-4 transition duration-200 hover:-translate-y-0.5 hover:border-azure-500/40 hover:bg-surface2 hover:shadow-glow"
     >
-      <HolidayCardIcon index={holidayIconIndex} />
       <Body tool={tool} openable />
     </Link>
   );

@@ -1,6 +1,5 @@
 "use client";
 import { useRouter } from "next/navigation";
-import Brand from "@/components/layout/Brand";
 import { Home, LogOut } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useState } from "react";
@@ -58,7 +57,7 @@ export default function ConsoleNavbar() {
     <NavShell
       brand={
         <span className="truncate font-display text-base font-bold tracking-tight sm:text-lg">
-          <Brand />
+          CODEX <span className="text-azure-500">AI</span>
         </span>
       }
       badge={

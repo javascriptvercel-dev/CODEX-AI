@@ -170,10 +170,8 @@ export default function DashboardPage() {
       <header className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-azure-500">{activeSection.label}</p>
-          <h1 className="mt-2 flex min-w-0 flex-wrap items-center gap-2 font-display text-3xl font-bold">
-            <span className="min-w-0 break-words [overflow-wrap:anywhere]">
-              Welcome, {user.fullName || user.email}
-            </span>
+          <h1 className="mt-2 flex items-center gap-2 font-display text-3xl font-bold">
+            Welcome, {user.fullName || user.email}
             {data?.premium.active && <Star size={18} fill="currentColor" className="text-violet-400 drop-shadow-[0_0_6px_rgba(139,92,246,0.75)]" aria-label="Premium member" />}
           </h1>
           <p className="mt-1 text-sm text-muted">{user.email}</p>
@@ -273,9 +271,9 @@ export default function DashboardPage() {
                       </div>
                       <ul className="divide-y divide-edge">
                         {data.links.items.slice(0, 8).map((link) => (
-                          <li key={link.id} className="flex min-w-0 items-center justify-between gap-3 py-3">
+                          <li key={link.id} className="flex items-center justify-between gap-3 py-3">
                             <div className="min-w-0">
-                              <a className="inline-flex min-w-0 max-w-full items-center gap-1 break-all text-sm font-medium text-azure-500 hover:underline"
+                              <a className="inline-flex items-center gap-1 text-sm font-medium text-azure-500 hover:underline"
                                 href={link.shortUrl} target="_blank" rel="noreferrer">
                                 {link.shortUrl}<ExternalLink size={12} />
                               </a>

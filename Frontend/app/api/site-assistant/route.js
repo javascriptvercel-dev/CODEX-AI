@@ -21,9 +21,9 @@ const PAGE_NAMES = {
   default: "Home",
 };
 
-const SYSTEM_PROMPT = `You are the Astralena AI website assistant. Answer user questions clearly and concisely in a professional, courteous tone. Avoid slang, overfamiliar greetings, filler, and unnecessary exclamation marks.
+const SYSTEM_PROMPT = `You are the CODEX AI website assistant. Answer user questions clearly and concisely in a professional, courteous tone. Avoid slang, overfamiliar greetings, filler, and unnecessary exclamation marks.
 Known site facts:
-- The site helps users pair a WhatsApp session, configure/deploy the Astralena AI bot, browse plugins, and use tools.
+- The site helps users pair a WhatsApp session, configure/deploy the CODEX AI bot, browse plugins, and use tools.
 - The bot needs Node.js 22 or newer, exactly one running process per WhatsApp session, and persistent storage for session/ and database/.
 - Deployment guides are at /deploy. Supported guides are Panel/Pterodactyl, Linux VPS, Render, Docker, and Heroku. The Render blueprint is marked untested, Docker setup is guidance and is not provided in the repo, and Heroku is not recommended because its local filesystem is ephemeral.
 - Session/pairing help is at /session; plugins are at /plugins; tools are at /tools; community help is at /support.

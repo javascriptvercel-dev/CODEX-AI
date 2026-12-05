@@ -54,7 +54,7 @@ export default function CookieNotice() {
               Cookie notice
             </p>
             <p className="mt-1 text-sm leading-6 text-muted">
-              Astralena AI uses essential cookies to keep you signed in and protect
+              CODEX AI uses essential cookies to keep you signed in and protect
               your account. We do not use advertising or analytics cookies.{" "}
               <Link
                 href="/privacy#cookies"

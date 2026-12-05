@@ -46,7 +46,7 @@ export const tools = [
     slug: "url-shortener",
     name: "URL Shortener",
     description:
-      "Create and manage compact, shareable links with your Astralena AI account.",
+      "Create and manage compact, shareable links with your CODEX AI account.",
     icon: Link2,
     status: TOOL_STATUS.LIVE,
     tags: ["Links", "Share"],
